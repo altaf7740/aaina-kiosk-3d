@@ -20,14 +20,27 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #brand{left:max(20px,env(safe-area-inset-left,0px));top:18px}
 #brand h1{margin:0;font:600 24px/1.1 'Space Grotesk',sans-serif}
 #brand p{margin:6px 0 0;font-size:13px;color:var(--mute)}
-#dock{left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px}
-#hint{font-size:13px;color:var(--mute);text-align:center;background:rgba(13,14,17,.65);padding:6px 12px;border-radius:14px}
-.bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:5px;border-radius:26px;background:rgba(26,28,34,.93);border:1px solid var(--line)}
-.bar b{font:500 11px 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 8px 0 12px}
-.bar button{height:40px;padding:0 14px;border-radius:20px;font-size:13px;font-weight:500;color:#D5D7DC}
-.bar button:hover{background:rgba(255,255,255,.07)}
-.bar button[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink)}
-#specs{right:max(16px,env(safe-area-inset-right,0px));top:18px;width:272px;max-height:calc(100% - 210px);overflow:auto;padding:16px;border-radius:20px;background:rgba(26,28,34,.95);border:1px solid var(--line);font-size:13px;box-sizing:border-box}
+#dock{left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px}
+#hint{font-size:13px;color:#D5D7DC;text-align:center;background:rgba(13,14,17,.72);padding:7px 14px;border-radius:16px;transition:opacity .6s}
+#hint.gone{opacity:0;pointer-events:none}
+.pillbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:4px;padding:5px 7px;border-radius:20px;background:rgba(22,24,30,.92);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.grp{display:flex;flex-direction:column;gap:0;align-items:center}
+.grp>small{display:none}
+.seg{display:flex;gap:1px;padding:2px;border-radius:14px;background:rgba(255,255,255,.05)}
+.sep{width:1px;background:var(--line);margin:6px 3px}
+.ib{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:50px;height:42px;padding:0 5px;border-radius:12px;color:#C9CCD3;transition:background .15s,color .15s}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib em{font-style:normal;font-size:10px;font-weight:500}
+.ib:hover{background:rgba(255,255,255,.08);color:#fff}
+.ib[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink)}
+.seg.mode .ib[aria-pressed="true"]{background:#7CCBFF;color:#07202e}
+#tools{right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:22px;background:rgba(22,24,30,.92);border:1px solid var(--line);backdrop-filter:blur(10px)}
+#tools .ib{min-width:40px;width:40px;height:40px;padding:0;border-radius:14px;position:relative}
+#tools hr{border:0;height:1px;background:var(--line);margin:2px 6px;width:auto}
+#tools .ib[aria-pressed="true"]{background:rgba(255,195,74,.18);color:var(--amber)}
+#tools .ib::after{content:attr(data-tip);position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;font-weight:500;padding:5px 9px;border-radius:9px;background:#0D0E11;border:1px solid var(--line);color:#F3F1EC;opacity:0;pointer-events:none;transition:opacity .12s}
+#tools .ib:hover::after,#tools .ib:focus-visible::after{opacity:1}
+#specs{left:max(20px,env(safe-area-inset-left,0px));top:84px;width:262px;max-height:calc(100% - 260px);overflow:auto;padding:16px;border-radius:20px;background:rgba(22,24,30,.95);border:1px solid var(--line);font-size:13px;box-sizing:border-box}
 #specs h2{margin:0 0 10px;font:500 15px 'Space Grotesk',sans-serif}
 #specs dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
 #specs dt{color:var(--mute)}
@@ -36,7 +49,8 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .tag span{position:absolute;left:14px;top:-11px;white-space:nowrap;font-size:12px;font-weight:500;padding:4px 9px;border-radius:10px;background:rgba(13,14,17,.88);border:1px solid rgba(255,195,74,.45);color:#F3F1EC}
 .tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:4px;background:var(--amber);box-shadow:0 0 0 3px rgba(255,195,74,.25)}
 .tag.in span{border-color:rgba(120,200,255,.5)}.tag.in i{background:#7CCBFF;box-shadow:0 0 0 3px rgba(124,203,255,.25)}
-@media (max-width:720px){#specs{top:70px;width:230px}#brand p{display:none}.bar b{display:none}#hint{display:none}}
+@media (max-width:720px){#specs{top:64px;width:230px}#brand p{display:none}.ib em{display:none}.ib{min-width:42px;height:42px}.sep{display:none}.grp>small{display:none}#hint{display:none}#tools .ib::after{display:none}}
+@media (prefers-reduced-motion:reduce){.ib,#hint{transition:none}}
 
 /* ===== touch app on the 3D screen ===== */
 #app{width:720px;height:1280px;box-sizing:border-box;padding:46px 28px 28px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#0A1A3A 0%,#0C2656 55%,#081634 100%);color:#F3F6FF;font-family:'Inter',system-ui,sans-serif;position:relative;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;backface-visibility:hidden}
@@ -122,15 +136,14 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 </dl>
 </div>
 <div class="ui" id="dock">
-<div id="hint">Drag to orbit · scroll to zoom · open the back door, try X-ray or Exploded · tap the screen to try outfits</div>
-<div class="bar" role="toolbar" aria-label="Camera views"><b>View</b>
-<button data-view="front">Front</button><button data-view="tq">3/4</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="screen">Screen</button><button data-view="inside">Inside</button><button data-view="power">Power</button>
-</div>
-<div class="bar" role="toolbar" aria-label="Parts and effects"><b>Parts</b>
-<button id="tDoor" aria-pressed="false">Back door</button><button id="tXray" aria-pressed="false">X-ray</button><button id="tExpl" aria-pressed="false">Exploded</button><button id="tFlow" aria-pressed="true">Signal flow</button><button id="tLed" aria-pressed="true">LEDs</button><button id="tLbl" aria-pressed="true">Labels</button><button id="spin" aria-pressed="false">Auto-rotate</button><button id="specBtn" aria-pressed="false">Specs</button>
-</div>
+<div id="hint">Drag to orbit · scroll to zoom · pick a mode to look inside · tap the screen to try outfits</div>
+<div class="pillbar" role="toolbar" aria-label="Camera and mode">
+<div class="grp" role="group" aria-label="Camera view"><div class="seg"><button class="ib" data-view="front" aria-pressed="false" title="Front view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/></svg><em>Front</em></button><button class="ib" data-view="tq" aria-pressed="false" title="3/4 view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><em>3/4</em></button><button class="ib" data-view="side" aria-pressed="false" title="Side view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="3" width="4" height="14" rx="1"/><path d="M5 21h14M7 17.5h10"/></svg><em>Side</em></button><button class="ib" data-view="back" aria-pressed="false" title="Back view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 8h6M9 11h6M9 14h6"/></svg><em>Back</em></button><button class="ib" data-view="screen" aria-pressed="false" title="Screen view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg><em>Screen</em></button></div><small>View</small></div>
+<span class="sep"></span>
+<div class="grp" role="group" aria-label="Mode"><div class="seg mode"><button class="ib" data-mode="normal" aria-pressed="true" title="Normal view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6"/></svg><em>Normal</em></button><button class="ib" data-mode="door" aria-pressed="false" title="Open the back service door"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3H15l3 2v16M3 21h18"/><path d="M14 12h.01"/></svg><em>Door</em></button><button class="ib" data-mode="xray" aria-pressed="false" title="See-through shell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><em>X-ray</em></button><button class="ib" data-mode="expl" aria-pressed="false" title="Exploded display layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg><em>Exploded</em></button></div><small>Mode</small></div>
 </div>
 </div>
+<div class="ui" id="tools" role="toolbar" aria-label="Display options" style="pointer-events:auto"><button class="ib" id="tLbl" aria-pressed="true" aria-label="Labels" data-tip="Labels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8.5l9 9a2 2 0 0 1 0 2.8l-5.7 5.7a2 2 0 0 1-2.8 0L3 12.5z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></button><button class="ib" id="tFlow" aria-pressed="true" aria-label="Signal flow" data-tip="Signal flow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button><button class="ib" id="tLed" aria-pressed="true" aria-label="LED lighting" data-tip="LED lighting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></button><hr><button class="ib" id="tPower" aria-pressed="false" aria-label="Show power cable" data-tip="Show power cable"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg></button><button class="ib" id="spin" aria-pressed="false" aria-label="Auto-rotate" data-tip="Auto-rotate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg></button><button class="ib" id="specBtn" aria-pressed="false" aria-label="Specs" data-tip="Specs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></div>
 
 <!-- touch app (mapped onto the 3D screen) -->
 <div id="app" class="idle">
@@ -419,19 +432,28 @@ function dist(){return Math.max(230,60/(2*Math.tan(camera.fov*Math.PI/360)*Math.
 function goTo(name){
  var d=dist(),M={front:[[0,110,Math.max(430,d*1.9)],[0,95,0]],tq:[[240,150,330],[0,95,0]],side:[[420,110,0],[0,95,0]],back:[[0,110,-430],[0,95,0]],screen:[[0,SC,d],[0,SC,0]],inside:[[70,70,-215],[0,32,-6]],xray:[[-250,150,-310],[0,90,0]],power:[[-70,45,-160],[10,12,-40]],expl:[[330,150,230],[0,110,0]]}[name];
  tw={t0:performance.now(),dur:1000,p0:camera.position.clone(),q0:controls.target.clone(),p1:new THREE.Vector3().fromArray(M[0]),q1:new THREE.Vector3().fromArray(M[1])};}
-controls.addEventListener('start',function(){tw=null});
 var $=function(i){return document.getElementById(i)};
-function press(id,on){$(id).setAttribute('aria-pressed',on?'true':'false')}
-function sync(){press('tDoor',T.door>.5);press('tXray',T.xray>.5);press('tExpl',T.expl>.5);press('tFlow',flow);press('tLed',T.led>.5);press('tLbl',labelsOn);press('spin',controls.autoRotate);}
-document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view;if(v==='inside'){T.door=1;T.xray=0;T.expl=0;}if(v==='power'){T.door=0;}goTo(v);sync();})});
-$('tDoor').addEventListener('click',function(){T.door=T.door>.5?0:1;if(T.door)goTo('inside');sync();});
-$('tXray').addEventListener('click',function(){T.xray=T.xray>.5?0:1;if(T.xray){T.expl=0;goTo('xray');}sync();});
-$('tExpl').addEventListener('click',function(){T.expl=T.expl>.5?0:1;if(T.expl){T.xray=0;goTo('expl');}else goTo('tq');sync();});
+var mode='normal',curView=null;
+controls.addEventListener('start',function(){tw=null;curView=null;sync();});
+function press(el,on){el.setAttribute('aria-pressed',on?'true':'false')}
+function sync(){
+ document.querySelectorAll('[data-mode]').forEach(function(b){press(b,b.dataset.mode===mode)});
+ document.querySelectorAll('[data-view]').forEach(function(b){press(b,b.dataset.view===curView)});
+ press($('tFlow'),flow);press($('tLed'),T.led>.5);press($('tLbl'),labelsOn);press($('spin'),controls.autoRotate);press($('specBtn'),!$('specs').hidden);}
+function setMode(m){var prev=mode;mode=m;T.door=m==='door'?1:0;T.xray=m==='xray'?1:0;T.expl=m==='expl'?1:0;
+ if(m==='door'){goTo('inside');curView=null;}else if(m==='xray'){goTo('xray');curView=null;}else if(m==='expl'){goTo('expl');curView=null;}else if(prev!=='normal'){goTo('tq');curView='tq';}
+ sync();}
+document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){curView=b.dataset.view;goTo(curView);sync();})});
+document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode)})});
 $('tFlow').addEventListener('click',function(){flow=!flow;sync();});
 $('tLed').addEventListener('click',function(){T.led=T.led>.5?0:1;sync();});
 $('tLbl').addEventListener('click',function(){labelsOn=!labelsOn;sync();});
+$('tPower').addEventListener('click',function(){curView=null;goTo('power');sync();});
 $('spin').addEventListener('click',function(){controls.autoRotate=!controls.autoRotate;sync();});
-var sp=$('specs'),spb=$('specBtn');spb.addEventListener('click',function(){sp.hidden=!sp.hidden;press('specBtn',!sp.hidden);});
+$('specBtn').addEventListener('click',function(){var sp=$('specs');sp.hidden=!sp.hidden;sync();});
+var hint=$('hint');function hideHint(){hint.classList.add('gone')}
+stage.addEventListener('pointerdown',hideHint,{once:true});setTimeout(hideHint,12000);
+curView='tq';
 
 function resize(){var w=W(),h=H();camera.aspect=w/h;camera.updateProjectionMatrix();gl.setSize(w,h);cssR.setSize(w,h);}
 if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
