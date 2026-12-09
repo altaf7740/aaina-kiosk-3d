@@ -71,6 +71,12 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #app .rail button.on{background:rgba(255,195,74,.14);border-color:#FFC34A;color:#FFC34A}
 #app .rail svg{display:block}
 #app .stg{position:relative;flex:1;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,rgba(70,120,210,.35),rgba(10,26,60,.2) 70%);border:1px solid rgba(160,190,255,.2)}
+#app .cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none;background:#05101f}
+#app.live .cam{display:block}
+#app.live .fig{opacity:1!important}
+#app.live .fig svg>g:first-child{display:none}
+#app.live .stg{background:#05101f}
+#app .camnote{position:absolute;left:14px;right:14px;top:14px;padding:8px 12px;border-radius:12px;background:rgba(8,20,50,.85);font-size:13px;color:#FFC34A;z-index:3}
 #app .fig{position:absolute;left:0;top:14px;width:428px;display:flex;justify-content:center;transition:opacity .3s}
 #app.idle .fig{opacity:.3}
 #app .cn{position:absolute;width:30px;height:30px;border:2px solid rgba(190,210,255,.45)}
@@ -148,11 +154,12 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 <!-- touch app (mapped onto the 3D screen) -->
 <div id="app" class="idle">
 <div class="top"><div class="brand">Aaina</div>
-<div class="chips"><span class="chip"><i></i>Offline · on-device</span><button class="pill on" data-act="joints" id="jbtn">Tracking</button><button class="pill" data-act="end" id="endBtn" hidden>End</button></div></div>
+<div class="chips"><span class="chip"><i></i>Offline · on-device</span><button class="pill" data-act="cam" id="cbtn">Camera</button><button class="pill on" data-act="joints" id="jbtn">Tracking</button><button class="pill" data-act="end" id="endBtn" hidden>End</button></div></div>
 <div class="ttl"><h2>AI Virtual Try-On</h2><p>Try Clothes Virtually</p></div>
 <div class="mid">
 <div class="rail" id="rail"></div>
 <div class="stg">
+<video class="cam" id="cam" autoplay playsinline muted></video>
 <div class="fig"><svg viewBox="0 0 300 640" width="300" height="640" aria-hidden="true">
 <g fill="#4A5F8F" stroke="#7F96C8" stroke-width="1.4">
 <circle cx="150" cy="58" r="27"/><rect x="139" y="82" width="22" height="26"/>
@@ -163,6 +170,7 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 </g>
 <g id="gm" stroke="rgba(0,0,0,.3)" stroke-width="1.2" stroke-linejoin="round"></g>
 </svg></div>
+<div class="camnote" id="camnote" hidden></div>
 <div class="cn" style="left:16px;top:16px;border-right:0;border-bottom:0;border-top-left-radius:8px"></div>
 <div class="cn" style="left:16px;bottom:16px;border-right:0;border-top:0;border-bottom-left-radius:8px"></div>
 <div class="cn" style="right:16px;bottom:16px;border-left:0;border-top:0;border-bottom-right-radius:8px"></div>
@@ -217,6 +225,17 @@ function parts(cat,col,withBase,stroke){
  g.parts.forEach(function(p){h+='<path d="'+p[0]+'" fill="'+(stroke?'none':(p[1]==='m'?col.m:col.a))+'"'+(stroke?' stroke="currentColor" stroke-width="7" stroke-linejoin="round"':'')+'/>';});
  return h;}
 function cycle(d){S.idx=(S.idx+d+COL.length)%COL.length;update();}
+var camStream=null,camState='off';
+function camStart(){
+ if(camStream||camState==='asking')return;
+ var nm=$('camnote');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camState='fail';nm.textContent='Camera not available here. Open the live site over https to use it.';nm.hidden=false;update();return;}
+ camState='asking';
+ navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(st){
+  camStream=st;camState='on';var v=$('cam');v.srcObject=st;v.play&&v.play().catch(function(){});nm.hidden=true;update();
+ }).catch(function(){camState='fail';nm.textContent='Camera blocked in this preview. Open the live site and allow camera access.';nm.hidden=false;setTimeout(function(){nm.hidden=true},6000);update();});
+}
+function camStop(){if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null;}$('cam').srcObject=null;camState='off';}
 function update(){
  var g=GARM[S.cat],col=COL[S.idx];
  $('gm').innerHTML=parts(S.cat,col,true,false);
@@ -224,7 +243,8 @@ function update(){
  $('skel').style.display=S.joints?'':'none';
  $('jbtn').className='pill'+(S.joints?' on':'');
  var tr=S.screen==='try';
- app.className=tr?'':'idle';
+ app.className=(tr?'':'idle')+(camStream?' live':'');
+ $('cbtn').className='pill'+(camStream?' on':'');
  $('ovTry').hidden=!tr;$('ovIdle').hidden=tr;$('endBtn').hidden=!tr;$('saved').hidden=!S.saved;
  $('cap').textContent=g.n+' · '+col.n+' · '+S.size;
  $('rail').innerHTML=KEYS.map(function(k){var o=GARM[k];return '<button data-act="cat" data-v="'+k+'" class="'+(k===S.cat?'on':'')+'"><svg width="46" height="52" viewBox="'+o.vb+'" fill="none">'+parts(k,COL[0],false,true)+'</svg>'+o.n+'</button>'}).join('');
@@ -234,8 +254,9 @@ function update(){
 app.addEventListener('click',function(e){
  var el=e.target.closest('[data-act]');if(!el)return;
  var a=el.dataset.act,v=el.dataset.v;
- if(a==='start')S.screen='try';
- else if(a==='end'){S.screen='idle';S.saved=false;}
+ if(a==='start'){S.screen='try';camStart();}
+ else if(a==='cam'){if(camStream)camStop();else camStart();}
+ else if(a==='end'){S.screen='idle';S.saved=false;camStop();}
  else if(a==='joints')S.joints=!S.joints;
  else if(a==='cat'){S.cat=v;S.screen='try';}
  else if(a==='col'){S.idx=+v;S.screen='try';}
