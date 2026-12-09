@@ -76,11 +76,29 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #app.live .fig{opacity:1!important}
 #app.live .fig svg>g:first-child{display:none}
 #app.live .stg{background:#05101f}
-#app .camnote{position:absolute;left:14px;right:14px;top:14px;padding:8px 12px;border-radius:12px;background:rgba(8,20,50,.85);font-size:13px;color:#FFC34A;z-index:3}
+/* Material 3 camera controls: 56dp extended FAB, tonal when live, error banner with retry */
+#app{--md-ease:cubic-bezier(.2,0,0,1);--md-primary:#FFC34A;--md-on-primary:#1A1204;--md-surface:#1B2A4F;--md-on-surface:#E6ECFF;--md-error:#FFB4AB;--md-live:#6FE3A0}
+#app .fab{position:absolute;left:28px;top:28px;z-index:5;display:flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;border-radius:16px;border:0;background:var(--md-primary);color:var(--md-on-primary);box-shadow:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15);overflow:hidden;cursor:pointer;transition:background .2s var(--md-ease),color .2s var(--md-ease),box-shadow .2s var(--md-ease)}
+#app .fab::before{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .15s var(--md-ease)}
+#app .fab:hover::before{opacity:.08}
+#app .fab:active::before{opacity:.12}
+#app .fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#app .fab svg{position:relative;flex-shrink:0}
+#app .fab .dot{position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:5px;background:var(--md-live);display:none;animation:livepulse 1.6s ease-in-out infinite}
+#app .fab .spin{display:none;width:22px;height:22px;border-radius:11px;border:3px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite;position:relative}
+#app[data-cam=on] .fab{background:var(--md-surface);color:var(--md-on-surface)}
+#app[data-cam=on] .fab .dot{display:block}
+#app[data-cam=asking] .fab .spin{display:block}
+#app[data-cam=asking] .fab .ic{display:none}
+#app[data-cam=asking] .fab{pointer-events:none;opacity:.92}
+#app .camnote{position:absolute;left:16px;right:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:14px;padding:14px 12px 14px 18px;border-radius:16px;background:#2B1B1E;color:#F9DEDC;border:1px solid rgba(255,180,171,.35);font-size:16px;line-height:1.35;box-shadow:0 4px 8px 3px rgba(0,0,0,.25)}
+#app .camnote span{flex:1;min-width:0}
+#app .camnote button{flex-shrink:0;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:24px;background:var(--md-error);color:#410E0B}
+#app .camnote button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #app .fig{position:absolute;left:0;top:14px;width:428px;display:flex;justify-content:center;transition:opacity .3s}
 #app.idle .fig{opacity:.3}
 #app .cn{position:absolute;width:30px;height:30px;border:2px solid rgba(190,210,255,.45)}
-#app .skel{position:absolute;right:14px;top:14px;width:118px;height:210px;border-radius:14px;background:rgba(8,20,50,.7);border:1px solid rgba(160,190,255,.35);display:flex;align-items:center;justify-content:center}
+#app .skel{position:absolute;right:28px;top:100px;width:118px;height:210px;border-radius:14px;background:rgba(8,20,50,.7);border:1px solid rgba(160,190,255,.35);display:flex;align-items:center;justify-content:center}
 #app .skel small{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;color:#8FE3A8}
 #app .ov{position:absolute;inset:0}
 #app .arr{position:absolute;bottom:18px;width:52px;height:52px;border-radius:26px;background:rgba(8,20,50,.75);display:flex;align-items:center;justify-content:center}
@@ -93,6 +111,14 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #app .big{font:500 38px/1.15 'Space Grotesk',sans-serif;text-align:center}
 #app .sub{margin-top:12px;font-size:16px;color:#B8C6E6;text-align:center}
 #app .start{height:56px;padding:0 36px;border-radius:28px;font-size:17px;font-weight:600;background:#FFC34A;color:#1A1204}
+#app .go{position:relative;width:132px;height:132px;border-radius:40px;background:#FFC34A;color:#1A1204;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3),0 6px 12px 4px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.2,0,0,1)}
+#app .go:active{transform:scale(.94)}
+#app .go:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#app .go:before{content:"";position:absolute;inset:-6px;border-radius:46px;border:2px solid #FFC34A;animation:pulse 2.2s ease-out infinite}
+#app.idle .fab,#app.idle .skel{display:none}
+#app .endx{position:absolute;right:28px;top:28px;z-index:5;width:56px;height:56px;border-radius:28px;background:var(--md-surface);color:var(--md-on-surface);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15)}
+#app .endx[hidden]{display:none}
+#app .endx:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #app .flash{background:#fff;animation:flash .5s ease-out forwards;pointer-events:none}
 #app .saved{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:18px;padding:16px 18px;border-radius:22px;background:rgba(8,20,50,.97);border:1px solid rgba(160,190,255,.3)}
 #app .qr{display:grid;grid-template-columns:repeat(9,7px);grid-auto-rows:7px;gap:2px;padding:7px;background:#F3F6FF;border-radius:8px;flex-shrink:0}
@@ -115,9 +141,11 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #app .acts .pri{background:#FFC34A;color:#1A1204;font-weight:600;padding:0 22px}
 @keyframes sway{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
 @keyframes pulse{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes livepulse{0%,100%{box-shadow:0 0 0 0 rgba(111,227,160,.55)}50%{box-shadow:0 0 0 6px rgba(111,227,160,0)}}
 @keyframes flash{0%{opacity:.85}100%{opacity:0}}
 #app .fig svg{animation:sway 6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){#app .fig svg,#app .ring:before{animation:none}}
+@media (prefers-reduced-motion:reduce){#app .fig svg,#app .go:before,#app .fab .dot{animation:none}#app .fab,#app .fab::before{transition:none}#app .fab .spin{animation-duration:2s}}
 </style>
 </head>
 <body>
@@ -153,9 +181,6 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
 <!-- touch app (mapped onto the 3D screen) -->
 <div id="app" class="idle">
-<div class="top"><div class="brand">Aaina</div>
-<div class="chips"><span class="chip"><i></i>Offline · on-device</span><button class="pill" data-act="cam" id="cbtn">Camera</button><button class="pill on" data-act="joints" id="jbtn">Tracking</button><button class="pill" data-act="end" id="endBtn" hidden>End</button></div></div>
-<div class="ttl"><h2>AI Virtual Try-On</h2><p>Try Clothes Virtually</p></div>
 <div class="mid">
 <div class="rail" id="rail"></div>
 <div class="stg">
@@ -170,17 +195,17 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 </g>
 <g id="gm" stroke="rgba(0,0,0,.3)" stroke-width="1.2" stroke-linejoin="round"></g>
 </svg></div>
-<div class="camnote" id="camnote" hidden></div>
+<div class="camnote" id="camnote" role="alert" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFB4AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.7 5H15a2 2 0 0 1 2 2v3l4-3v10M5 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10"/></svg><span id="camtxt"></span><button data-act="cam" aria-label="Try again"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></button></div>
 <div class="cn" style="left:16px;top:16px;border-right:0;border-bottom:0;border-top-left-radius:8px"></div>
 <div class="cn" style="left:16px;bottom:16px;border-right:0;border-top:0;border-bottom-left-radius:8px"></div>
 <div class="cn" style="right:16px;bottom:16px;border-left:0;border-top:0;border-bottom-right-radius:8px"></div>
 <div class="skel" id="skel"><svg viewBox="0 0 300 640" width="70" height="150" aria-hidden="true"><path d="M150 90 L150 330 M92 112 L208 112 M92 112 L66 220 L56 318 M208 112 L234 220 L244 318 M118 330 L182 330 M118 330 L122 470 L122 606 M182 330 L178 470 L178 606" stroke="#6FE38A" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#8CFFA6"><circle cx="150" cy="58" r="22" fill="none" stroke="#6FE38A" stroke-width="7"/><circle cx="92" cy="112" r="10"/><circle cx="208" cy="112" r="10"/><circle cx="66" cy="220" r="10"/><circle cx="234" cy="220" r="10"/><circle cx="56" cy="318" r="10"/><circle cx="244" cy="318" r="10"/><circle cx="118" cy="330" r="10"/><circle cx="182" cy="330" r="10"/><circle cx="122" cy="470" r="10"/><circle cx="178" cy="470" r="10"/><circle cx="122" cy="606" r="10"/><circle cx="178" cy="606" r="10"/></g></svg><small>Pose tracking</small></div>
 <div id="ovTry" hidden><div class="cap"><span id="cap"></span></div></div>
 <div class="ov idle-ov" id="ovIdle">
-<div class="ring"><div><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFC34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M12 9v6M8 11l4 1 4-1M9 21l3-6 3 6"/></svg></div></div>
-<div><div class="big">Step in front<br>of the mirror</div><div class="sub">Stand 1.5 m away. Try anything on.</div></div>
-<button class="start" data-act="start">Start trying on</button>
+<button class="go" data-act="start" aria-label="Start trying on"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2zM15 11l6-4v10l-6-4"/></svg></button>
 </div>
+<button class="endx" data-act="end" id="endBtn" aria-label="End" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button class="fab" id="cbtn" data-act="cam" aria-pressed="false" aria-label="Turn on camera"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2zM15 11l6-4v10l-6-4"/></svg><i class="spin" aria-hidden="true"></i><i class="dot" aria-hidden="true"></i></button>
 <div class="ov flash" id="flash" hidden></div>
 <div class="saved" id="saved" hidden>
 <div class="qr" id="qr"></div>
@@ -226,14 +251,15 @@ function parts(cat,col,withBase,stroke){
  return h;}
 function cycle(d){S.idx=(S.idx+d+COL.length)%COL.length;update();}
 var camStream=null,camState='off';
+var CAM_MSG={NotAllowedError:'Camera blocked',NotFoundError:'No camera found',NotReadableError:'Camera in use',nosupport:'Needs https'};
+function camFail(code){camState='fail';$('camtxt').textContent=CAM_MSG[code]||'Camera failed';update();}
 function camStart(){
  if(camStream||camState==='asking')return;
- var nm=$('camnote');
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camState='fail';nm.textContent='Camera not available here. Open the live site over https to use it.';nm.hidden=false;update();return;}
- camState='asking';
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camFail('nosupport');return;}
+ camState='asking';update();
  navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(st){
-  camStream=st;camState='on';var v=$('cam');v.srcObject=st;v.play&&v.play().catch(function(){});nm.hidden=true;update();
- }).catch(function(){camState='fail';nm.textContent='Camera blocked in this preview. Open the live site and allow camera access.';nm.hidden=false;setTimeout(function(){nm.hidden=true},6000);update();});
+  camStream=st;camState='on';var v=$('cam');v.srcObject=st;v.play&&v.play().catch(function(){});update();
+ }).catch(function(e){camFail(e&&e.name);});
 }
 function camStop(){if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null;}$('cam').srcObject=null;camState='off';}
 function update(){
@@ -241,10 +267,13 @@ function update(){
  $('gm').innerHTML=parts(S.cat,col,true,false);
  $('gm').setAttribute('transform','translate(150 0) scale('+FIT[S.size]+' 1) translate(-150 0)');
  $('skel').style.display=S.joints?'':'none';
- $('jbtn').className='pill'+(S.joints?' on':'');
+ 
  var tr=S.screen==='try';
  app.className=(tr?'':'idle')+(camStream?' live':'');
- $('cbtn').className='pill'+(camStream?' on':'');
+ app.dataset.cam=camState;
+ $('cbtn').setAttribute('aria-pressed',camStream?'true':'false');
+ $('cbtn').setAttribute('aria-label',camState==='asking'?'Starting camera':camStream?'Turn off camera':'Turn on camera');
+ $('camnote').hidden=camState!=='fail';
  $('ovTry').hidden=!tr;$('ovIdle').hidden=tr;$('endBtn').hidden=!tr;$('saved').hidden=!S.saved;
  $('cap').textContent=g.n+' · '+col.n+' · '+S.size;
  $('rail').innerHTML=KEYS.map(function(k){var o=GARM[k];return '<button data-act="cat" data-v="'+k+'" class="'+(k===S.cat?'on':'')+'"><svg width="46" height="52" viewBox="'+o.vb+'" fill="none">'+parts(k,COL[0],false,true)+'</svg>'+o.n+'</button>'}).join('');
@@ -387,7 +416,13 @@ var lockM=add(new THREE.CylinderGeometry(1.3,1.3,1.4,20),mMetal,-38,-13,-.6,door
 box(7,5,1.6,mBlack,0,12,BZ-.8);box(5.2,3.4,.5,std(0x15161a,.7,.2),0,12,BZ-1.7,dev,true);
 /* base */
 prism([[-29.5,1],[25.5,1],[25.5,4],[14,8],[-20,8],[-29.5,4]],78,mDark);
-[[-32,-24],[32,-24],[-32,18],[32,18]].forEach(function(p){add(new THREE.CylinderGeometry(2.4,2.4,1,16),mGrey,p[0],.5,p[1])});
+/* 4 swivel caster wheels under the base; device is lifted so wheels touch the floor */
+var WH=7;dev.position.y=WH;
+[[-32,-22],[32,-22],[-32,18],[32,18]].forEach(function(p){
+ box(6,.6,6,mMetal,p[0],.7,p[1]);
+ box(.5,4.2,3.2,mMetal,p[0]-1.7,-1.6,p[1]);box(.5,4.2,3.2,mMetal,p[0]+1.7,-1.6,p[1]);
+ var w=add(new THREE.CylinderGeometry(3.4,3.4,2.2,28),mBlack,p[0],-3.6,p[1]);w.rotation.z=Math.PI/2;
+ var h=add(new THREE.CylinderGeometry(1.4,1.4,2.8,16),mMetal,p[0],-3.6,p[1],dev,true);h.rotation.z=Math.PI/2;});
 /* LED edge lighting */
 [-38.6,38.6].forEach(function(x){box(.6,182,.6,mLed,x,99,4.3,dev,true)});
 box(52,1.3,.6,mLed,0,44,4.6,dev,true);glow(70,12,0,44,5.2);
